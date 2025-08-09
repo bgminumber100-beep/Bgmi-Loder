@@ -1,0 +1,29 @@
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+app.get('/health', (req, res) => res.json({status:'ok'}));
+
+app.post('/player/join', (req, res) => {
+  setTimeout(() => res.json({matchId: 'match_' + Math.floor(Math.random()*10000)}), Math.random()*100);
+});
+
+app.post('/player/heartbeat', (req, res) => {
+  res.json({ok: true, ts: Date.now()});
+});
+
+app.post('/match/start', (req, res) => {
+  setTimeout(() => res.json({started: true}), 50 + Math.random()*200);
+});
+
+app.post('/match/finish', (req, res) => {
+  setTimeout(() => res.json({result: 'ok'}), 50 + Math.random()*200);
+});
+
+app.get('/assets/map', (req, res) => {
+  const data = 'x'.repeat(16*1024); 
+  res.send(data);
+});
+
+const port = process.env.PORT || 8080;
+app.listen(port, ()=> console.log('Mock server chal raha hai port', port, 'par'));
